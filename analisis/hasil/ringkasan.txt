@@ -1,4 +1,4 @@
-== S1 | Drajat Akbar Dzakwan | Gangguan tidur (Sleep Disorder bukan None)
+== Skenario 1 | Drajat Akbar Dzakwan | Gangguan tidur (Sleep Disorder bukan None)
 N=374  K(sukses)=155  p=K/N=0.414439  n=10
 P(X=4) = 0.249744
 P(X<=3) = 0.346755

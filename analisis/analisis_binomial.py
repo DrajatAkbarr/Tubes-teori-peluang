@@ -10,7 +10,7 @@ OUT = BASE / "analisis" / "hasil"
 OUT.mkdir(exist_ok=True)
 
 SKENARIO = {
-    "S1": {
+    "skenario_1": {
         "anggota": "Drajat Akbar Dzakwan",
         "nama": "Gangguan tidur (Sleep Disorder bukan None)",
         "kolom": "Sleep Disorder",
@@ -104,7 +104,7 @@ def gambar(kode, cfg, hasil):
     ax.set_xticks(ks)
     ax.set_xlabel("k (banyak sukses)")
     ax.set_ylabel("P(X = k)")
-    ax.set_title(f"{kode}: X ~ Bin(n={n}, p={hasil['p']:.4f})", fontsize=10)
+    ax.set_title(f"Skenario 1: X ~ Bin(n={n}, p={hasil['p']:.4f})", fontsize=10)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(BASE / "gambar" / f"{kode}_pmf.png")
@@ -121,7 +121,7 @@ def main():
         assert abs(sum(h["pmf"]) - 1) < 1e-12
         assert abs(h["mean"] - h["mean_tabel"]) < 1e-9
         assert abs(h["var"] - h["var_tabel"]) < 1e-9
-        baris.append(f"== {kode} | {cfg['anggota']} | {cfg['nama']}")
+        baris.append(f"== Skenario 1 | {cfg['anggota']} | {cfg['nama']}")
         baris.append(f"N={h['N']}  K(sukses)={h['K']}  p=K/N={h['p']:.6f}  n={h['n']}")
         for nama, nilai in h["peristiwa"].items():
             baris.append(f"{nama} = {nilai:.6f}")
