@@ -1,0 +1,46 @@
+# Tugas Berbasis Proyek Teori Peluang (CAK2GAB3) - Distribusi Binomial
+
+Dataset: Sleep Health and Lifestyle (374 baris). Deadline makalah: 31 Desember 2026 pukul 23.59 WIB.
+
+## Pembagian
+
+| Anggota | Skenario | Kriteria sukses | n | Bagian makalah |
+|---|---|---|---|---|
+| Drajat Akbar Dzakwan | S1 | Sleep Disorder selain None | 10 | Bab I, 4.1, sampul, penyatuan dan format akhir |
+| Alan Dharma | S2 | Stress Level >= 7 | 8 | Bab II, 4.2 |
+| Arya Tirafi | S3 | Quality of Sleep >= 8 | 12 | Bab III, 4.3 |
+| Mikhael Yusak | S4 | Daily Steps >= 8000 | 10 | 4.4, Bab V, Daftar Pustaka, Lampiran |
+
+## Isi folder
+
+- `data/` dataset CSV asli
+- `analisis/analisis_binomial.py` skrip analisis, keluaran di `analisis/hasil/`
+- `Excel_Binomial_Teori_Peluang.xlsx` sheet Data, Parameter, dan S1 (contoh lengkap bagian Drajat)
+- `gambar/` logo dan grafik PMF
+- `bukti/` screenshot Excel dan terminal untuk lampiran
+
+## Menjalankan skrip
+
+```
+python3 analisis/analisis_binomial.py
+```
+
+Butuh Python 3. Grafik hanya dibuat bila `matplotlib` terpasang.
+
+## Menambah skenario sendiri
+
+- Skrip: tambahkan satu entri baru di dictionary `SKENARIO` pada `analisis/analisis_binomial.py`, mengikuti entri `S1` (isi `anggota`, `nama`, `kolom`, `sukses`, `n`, dan `k0` sampai `k4`). Jalankan ulang skripnya.
+- Excel: di sheet `Parameter` tambahkan baris skenario barunya, lalu duplikat sheet `S1` (klik kanan pada tab, Duplicate), ubah judul, dan arahkan rujukan `Parameter!` ke baris skenariomu.
+
+## Alur kerja tim
+
+1. Pertama kali: `git clone <url-repo>`
+2. Sebelum mulai kerja: `git pull`
+3. Kerjakan bagian masing-masing di cabang sendiri: `git switch -c alan-s2`
+4. Simpan: `git add <file>` lalu `git commit -m "S2: tulis bagian 4.2"` lalu `git push -u origin alan-s2`
+5. Buka Pull Request ke `main`, gabungkan setelah dicek satu orang lain.
+
+Hindari konflik: berkas `.xlsx` berformat biner dan tidak bisa digabung otomatis.
+Satu orang saja yang mengedit Excel pada satu waktu (kabari di grup sebelum `git pull` dan edit),
+dan tulis makalah di Google Docs (makalah tidak disimpan di repo ini). Simpan screenshot sendiri di `bukti/`
+dengan nama `S2_excel.png`, `S2_terminal.png`, dan seterusnya.

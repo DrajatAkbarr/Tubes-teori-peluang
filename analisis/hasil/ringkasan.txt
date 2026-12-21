@@ -1,0 +1,12 @@
+== S1 | Drajat Akbar Dzakwan | Gangguan tidur (Sleep Disorder bukan None)
+N=374  K(sukses)=155  p=K/N=0.414439  n=10
+P(X=4) = 0.249744
+P(X<=3) = 0.346755
+P(X>=5) = 0.403502
+P(3<=X<=6) = 0.788595
+P(X>=1) = 0.995261
+Mean = np = 4.144385   (dari tabel: 4.144385)
+Variansi = np(1-p) = 2.426792   (dari tabel: 2.426792)
+Simpangan baku = 1.557817
+Selisih maks binomial vs hipergeometrik = 0.003337
+Selisih maks binomial vs simulasi 200000x = 0.001574
