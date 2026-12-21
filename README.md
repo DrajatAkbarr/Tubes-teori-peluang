@@ -19,13 +19,52 @@ Dataset: Sleep Health and Lifestyle (374 baris). Deadline makalah: 31 Desember 2
 - `gambar/` logo dan grafik PMF
 - `bukti/` screenshot Excel dan terminal untuk lampiran
 
+## Persiapan (Windows)
+
+Lakukan sekali saja di awal.
+
+1. Pasang Git: unduh dari https://git-scm.com/download/win dan install dengan pilihan bawaan.
+2. Pasang Python 3: unduh dari https://www.python.org/downloads/ . Saat installer terbuka, centang **Add python.exe to PATH** sebelum menekan Install.
+3. Pasang Visual Studio Code: https://code.visualstudio.com/
+4. Buka PowerShell atau Terminal, lalu atur identitas Git (pakai nama dan email akunmu di GitHub):
+
+```
+git config --global user.name "Nama Kamu"
+git config --global user.email "emailmu@contoh.com"
+git config --global core.autocrlf true
+```
+
+5. Terima undangan collaborator dari Drajat (cek email atau https://github.com/DrajatAkbarr/Tubes-teori-peluang/invitations ), lalu ambil repo:
+
+```
+git clone https://github.com/DrajatAkbarr/Tubes-teori-peluang.git
+cd Tubes-teori-peluang
+code .
+```
+
+Saat `git clone` atau `git push` pertama kali, jendela login GitHub akan muncul di browser. Login di situ, tidak perlu memasukkan password di terminal.
+
+6. Pasang pustaka grafik (opsional, hanya untuk membuat gambar PMF):
+
+```
+pip install matplotlib
+```
+
+Kalau `pip` tidak dikenali, pakai `py -m pip install matplotlib`.
+
 ## Menjalankan skrip
 
+Di terminal VS Code (menu Terminal > New Terminal), dari folder repo:
+
 ```
-python3 analisis/analisis_binomial.py
+python analisis\analisis_binomial.py
 ```
 
-Butuh Python 3. Grafik hanya dibuat bila `matplotlib` terpasang.
+Kalau `python` tidak dikenali, coba `py analisis\analisis_binomial.py`. Jangan pakai `python3`, karena perintah itu tidak ada di Windows.
+
+Hasil teks ada di `analisis/hasil/` dan gambar di `gambar/`. Skrip tetap jalan tanpa `matplotlib`, hanya gambarnya yang tidak dibuat.
+
+Pengguna macOS atau Linux memakai `python3 analisis/analisis_binomial.py`.
 
 ## Menambah skenario sendiri
 
@@ -34,13 +73,17 @@ Butuh Python 3. Grafik hanya dibuat bila `matplotlib` terpasang.
 
 ## Alur kerja tim
 
-1. Pertama kali: `git clone <url-repo>`
-2. Sebelum mulai kerja: `git pull`
-3. Kerjakan bagian masing-masing di cabang sendiri: `git switch -c alan-s2`
-4. Simpan: `git add <file>` lalu `git commit -m "S2: tulis bagian 4.2"` lalu `git push -u origin alan-s2`
-5. Buka Pull Request ke `main`, gabungkan setelah dicek satu orang lain.
+1. Sebelum mulai kerja: `git pull`
+2. Kerjakan bagian masing-masing di cabang sendiri: `git switch -c alan-s2`
+3. Simpan: `git add analisis bukti Excel_Binomial_Teori_Peluang.xlsx` lalu `git commit -m "S2: tulis bagian 4.2"` lalu `git push -u origin alan-s2`
+4. Buka Pull Request ke `main` di GitHub, gabungkan setelah dicek satu orang lain.
+5. Setelah digabung, kembali ke `main` dan ambil versi terbaru: `git switch main` lalu `git pull`
+
+Jika Git menolak `git pull` karena ada perubahan lokal, simpan dulu perubahanmu dengan `git add` dan `git commit`, atau kabari di grup.
 
 Hindari konflik: berkas `.xlsx` berformat biner dan tidak bisa digabung otomatis.
 Satu orang saja yang mengedit Excel pada satu waktu (kabari di grup sebelum `git pull` dan edit),
 dan tulis makalah di Google Docs (makalah tidak disimpan di repo ini). Simpan screenshot sendiri di `bukti/`
 dengan nama `S2_excel.png`, `S2_terminal.png`, dan seterusnya.
+
+Catatan Windows: tutup berkas Excel sebelum menjalankan `git pull` atau `git switch`, karena Excel mengunci berkas yang sedang terbuka dan Git akan gagal menimpanya.
