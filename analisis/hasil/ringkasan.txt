@@ -10,3 +10,16 @@ Variansi = np(1-p) = 2.426792   (dari tabel: 2.426792)
 Simpangan baku = 1.557817
 Selisih maks binomial vs hipergeometrik = 0.003337
 Selisih maks binomial vs simulasi 200000x = 0.001574
+
+== Skenario 3 | Arya Tirafi | Kualitas tidur baik (Quality of Sleep >= 8)
+N=374  K(sukses)=180  p=K/N=0.481283  n=12
+P(X=6) = 0.223696
+P(X<=4) = 0.232048
+P(X>=7) = 0.337604
+P(4<=X<=8) = 0.850619
+P(X>=1) = 0.999621
+Mean = np = 5.775401   (dari tabel: 5.775401)
+Variansi = np(1-p) = 2.995796   (dari tabel: 2.995796)
+Simpangan baku = 1.730837
+Selisih maks binomial vs hipergeometrik = 0.003620
+Selisih maks binomial vs simulasi 200000x = 0.001452
