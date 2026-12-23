@@ -26,6 +26,14 @@ SKENARIO = {
         "n": 12,
         "k0": 6, "k1": 4, "k2": 7, "k3": 4, "k4": 8,
     },
+    "skenario_4": {
+        "anggota": "Mikhael Yusak",
+        "nama": "Aktivitas harian tinggi (Daily Steps >= 8000)",
+        "kolom": "Daily Steps",
+        "sukses": lambda r: float(r["Daily Steps"]) >= 8000,
+        "n": 10,
+        "k0": 4, "k1": 2, "k2": 5, "k3": 2, "k4": 5,
+    },
 }
 
 

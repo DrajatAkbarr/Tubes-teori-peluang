@@ -23,3 +23,16 @@ Variansi = np(1-p) = 2.995796   (dari tabel: 2.995796)
 Simpangan baku = 1.730837
 Selisih maks binomial vs hipergeometrik = 0.003620
 Selisih maks binomial vs simulasi 200000x = 0.001452
+
+== Skenario 4 | Mikhael Yusak | Aktivitas harian tinggi (Daily Steps >= 8000)
+N=374  K(sukses)=137  p=K/N=0.366310  n=10
+P(X=4) = 0.244836
+P(X<=2) = 0.227809
+P(X>=5) = 0.285327
+P(2<=X<=5) = 0.813709
+P(X>=1) = 0.989558
+Mean = np = 3.663102   (dari tabel: 3.663102)
+Variansi = np(1-p) = 2.321270   (dari tabel: 2.321270)
+Simpangan baku = 1.523572
+Selisih maks binomial vs hipergeometrik = 0.003301
+Selisih maks binomial vs simulasi 200000x = 0.001818
