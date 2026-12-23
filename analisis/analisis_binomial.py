@@ -18,6 +18,22 @@ SKENARIO = {
         "n": 10,
         "k0": 4, "k1": 3, "k2": 5, "k3": 3, "k4": 6,
     },
+    "skenario_3": {
+        "anggota": "Arya Tirafi",
+        "nama": "Kualitas tidur baik (Quality of Sleep >= 8)",
+        "kolom": "Quality of Sleep",
+        "sukses": lambda r: float(r["Quality of Sleep"]) >= 8,
+        "n": 12,
+        "k0": 6, "k1": 4, "k2": 7, "k3": 4, "k4": 8,
+    },
+    "skenario_4": {
+        "anggota": "Mikhael Yusak",
+        "nama": "Aktivitas harian tinggi (Daily Steps >= 8000)",
+        "kolom": "Daily Steps",
+        "sukses": lambda r: float(r["Daily Steps"]) >= 8000,
+        "n": 10,
+        "k0": 4, "k1": 2, "k2": 5, "k3": 2, "k4": 5,
+    },
 }
 
 
@@ -95,6 +111,7 @@ def gambar(kode, cfg, hasil):
         import matplotlib.pyplot as plt
     except ImportError:
         return
+    nomor = kode.split("_")[-1]
     n = hasil["n"]
     ks = list(range(n + 1))
     fig, ax = plt.subplots(figsize=(7, 4), dpi=200)
@@ -104,7 +121,7 @@ def gambar(kode, cfg, hasil):
     ax.set_xticks(ks)
     ax.set_xlabel("k (banyak sukses)")
     ax.set_ylabel("P(X = k)")
-    ax.set_title(f"Skenario 1: X ~ Bin(n={n}, p={hasil['p']:.4f})", fontsize=10)
+    ax.set_title(f"Skenario {nomor}: X ~ Bin(n={n}, p={hasil['p']:.4f})", fontsize=10)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(BASE / "gambar" / f"{kode}_pmf.png")
@@ -115,13 +132,14 @@ def main():
     rows = muat_data()
     baris = []
     for kode, cfg in SKENARIO.items():
+        nomor = kode.split("_")[-1]
         h = analisis(kode, cfg, rows)
         tulis_csv(kode, h)
         gambar(kode, cfg, h)
         assert abs(sum(h["pmf"]) - 1) < 1e-12
         assert abs(h["mean"] - h["mean_tabel"]) < 1e-9
         assert abs(h["var"] - h["var_tabel"]) < 1e-9
-        baris.append(f"== Skenario 1 | {cfg['anggota']} | {cfg['nama']}")
+        baris.append(f"== Skenario {nomor} | {cfg['anggota']} | {cfg['nama']}")
         baris.append(f"N={h['N']}  K(sukses)={h['K']}  p=K/N={h['p']:.6f}  n={h['n']}")
         for nama, nilai in h["peristiwa"].items():
             baris.append(f"{nama} = {nilai:.6f}")
