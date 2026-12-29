@@ -7,7 +7,7 @@ Dataset: Sleep Health and Lifestyle (374 baris). Deadline makalah: 31 Desember 2
 | Anggota | Skenario | Kriteria sukses | n | Bagian makalah |
 |---|---|---|---|---|
 | Drajat Akbar Dzakwan | 1 | Sleep Disorder selain None | 10 | Bab I, 4.1, sampul, penyatuan dan format akhir |
-| Alan Dharma | 2 | Stress Level >= 7 | 8 | Bab II, 4.2 |
+| Alan Dharma Saputra Setiawan | 2 | Stress Level >= 7 | 8 | Bab II, 4.2 |
 | Arya Tirafi | 3 | Quality of Sleep >= 8 | 12 | Bab III, 4.3 |
 | Mikhael Yusak | 4 | Daily Steps >= 8000 | 10 | 4.4, Bab V, Daftar Pustaka, Lampiran |
 
