@@ -19,7 +19,7 @@ SKENARIO = {
         "k0": 4, "k1": 3, "k2": 5, "k3": 3, "k4": 6,
     },
     "skenario_2": {
-        "anggota": "Alan Dharma",
+        "anggota": "Alan Dharma Saputra Setiawan",
         "nama": "Stres tinggi (Stress Level >= 7)",
         "kolom": "Stress Level",
         "sukses": lambda r: float(r["Stress Level"]) >= 7,

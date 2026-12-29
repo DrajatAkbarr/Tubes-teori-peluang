@@ -11,7 +11,7 @@ Simpangan baku = 1.557817
 Selisih maks binomial vs hipergeometrik = 0.003337
 Selisih maks binomial vs simulasi 200000x = 0.001574
 
-== Skenario 2 | Alan Dharma | Stres tinggi (Stress Level >= 7)
+== Skenario 2 | Alan Dharma Saputra Setiawan | Stres tinggi (Stress Level >= 7)
 N=374  K(sukses)=120  p=K/N=0.320856  n=8
 P(X=2) = 0.282846
 P(X<=2) = 0.499159
