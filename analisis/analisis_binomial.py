@@ -136,6 +136,32 @@ def gambar(kode, cfg, hasil):
     plt.close(fig)
 
 
+def per_pekerjaan(rows, n=10):
+    total = {}
+    gangguan = {}
+    for r in rows:
+        job = r["Occupation"].strip()
+        total[job] = total.get(job, 0) + 1
+        if r["Sleep Disorder"].strip() != "None":
+            gangguan[job] = gangguan.get(job, 0) + 1
+    N = len(rows)
+    K = sum(gangguan.values())
+    assert sum(total.values()) == N
+    urut = sorted(total, key=lambda j: gangguan.get(j, 0) / total[j], reverse=True)
+    baris = [f"== Per pekerjaan | Sleep Disorder bukan None | keseluruhan {K}/{N} = {K / N:.4f}"]
+    with open(OUT / "per_pekerjaan.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["Pekerjaan", "Jumlah", "Gangguan tidur", "p", f"Modus Bin(n={n}, p)"])
+        for j in urut:
+            p = gangguan.get(j, 0) / total[j]
+            pmf = [pmf_binomial(k, n, p) for k in range(n + 1)]
+            modus = max(range(n + 1), key=lambda k: pmf[k])
+            w.writerow([j, total[j], gangguan.get(j, 0), f"{p:.6f}", modus])
+            baris.append(f"{j:<22}{gangguan.get(j, 0):>4}/{total[j]:<4}p={p:.4f}  modus(n={n})={modus}")
+    baris.append("")
+    return baris
+
+
 def main():
     rows = muat_data()
     baris = []
@@ -159,6 +185,7 @@ def main():
         selisih_sim = max(abs(h["pmf"][k] - h["sim"][k]) for k in range(h["n"] + 1))
         baris.append(f"Selisih maks binomial vs simulasi 200000x = {selisih_sim:.6f}")
         baris.append("")
+    baris.extend(per_pekerjaan(rows))
     teks = "\n".join(baris)
     (OUT / "ringkasan.txt").write_text(teks, encoding="utf-8")
     sys.stdout.write(teks + "\n")

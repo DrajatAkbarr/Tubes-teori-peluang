@@ -49,3 +49,16 @@ Variansi = np(1-p) = 2.321270   (dari tabel: 2.321270)
 Simpangan baku = 1.523572
 Selisih maks binomial vs hipergeometrik = 0.003301
 Selisih maks binomial vs simulasi 200000x = 0.001818
+
+== Per pekerjaan | Sleep Disorder bukan None | keseluruhan 155/374 = 0.4144
+Sales Representative     2/2   p=1.0000  modus(n=10)=10
+Salesperson             30/32  p=0.9375  modus(n=10)=10
+Nurse                   64/73  p=0.8767  modus(n=10)=9
+Teacher                 31/40  p=0.7750  modus(n=10)=8
+Scientist                2/4   p=0.5000  modus(n=10)=5
+Software Engineer        1/4   p=0.2500  modus(n=10)=2
+Accountant               7/37  p=0.1892  modus(n=10)=2
+Lawyer                   5/47  p=0.1064  modus(n=10)=1
+Doctor                   7/71  p=0.0986  modus(n=10)=1
+Engineer                 6/63  p=0.0952  modus(n=10)=1
+Manager                  0/1   p=0.0000  modus(n=10)=0

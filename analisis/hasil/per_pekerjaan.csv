@@ -1,0 +1,12 @@
+Pekerjaan,Jumlah,Gangguan tidur,p,"Modus Bin(n=10, p)"
+Sales Representative,2,2,1.000000,10
+Salesperson,32,30,0.937500,10
+Nurse,73,64,0.876712,9
+Teacher,40,31,0.775000,8
+Scientist,4,2,0.500000,5
+Software Engineer,4,1,0.250000,2
+Accountant,37,7,0.189189,2
+Lawyer,47,5,0.106383,1
+Doctor,71,7,0.098592,1
+Engineer,63,6,0.095238,1
+Manager,1,0,0.000000,0
