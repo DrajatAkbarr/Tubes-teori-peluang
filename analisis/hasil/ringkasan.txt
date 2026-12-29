@@ -11,6 +11,19 @@ Simpangan baku = 1.557817
 Selisih maks binomial vs hipergeometrik = 0.003337
 Selisih maks binomial vs simulasi 200000x = 0.001574
 
+== Skenario 2 | Alan Dharma | Stres tinggi (Stress Level >= 7)
+N=374  K(sukses)=120  p=K/N=0.320856  n=8
+P(X=2) = 0.282846
+P(X<=2) = 0.499159
+P(X>=3) = 0.500841
+P(2<=X<=4) = 0.707930
+P(X>=1) = 0.954742
+Mean = np = 2.566845   (dari tabel: 2.566845)
+Variansi = np(1-p) = 1.743258   (dari tabel: 1.743258)
+Simpangan baku = 1.320325
+Selisih maks binomial vs hipergeometrik = 0.002846
+Selisih maks binomial vs simulasi 200000x = 0.001226
+
 == Skenario 3 | Arya Tirafi | Kualitas tidur baik (Quality of Sleep >= 8)
 N=374  K(sukses)=180  p=K/N=0.481283  n=12
 P(X=6) = 0.223696
