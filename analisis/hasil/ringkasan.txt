@@ -62,3 +62,16 @@ Lawyer                   5/47  p=0.1064  modus(n=10)=1
 Doctor                   7/71  p=0.0986  modus(n=10)=1
 Engineer                 6/63  p=0.0952  modus(n=10)=1
 Manager                  0/1   p=0.0000  modus(n=10)=0
+
+== Per pekerjaan S2 | Stres tinggi (Stress Level >= 7) | keseluruhan 120/374 = 0.3209
+Sales Representative     2/2   p=1.0000  modus(n=8)=8
+Salesperson             32/32  p=1.0000  modus(n=8)=8
+Scientist                2/4   p=0.5000  modus(n=8)=4
+Nurse                   36/73  p=0.4932  modus(n=8)=4
+Doctor                  33/71  p=0.4648  modus(n=8)=4
+Software Engineer        1/4   p=0.2500  modus(n=8)=2
+Accountant               6/37  p=0.1622  modus(n=8)=1
+Teacher                  5/40  p=0.1250  modus(n=8)=1
+Engineer                 3/63  p=0.0476  modus(n=8)=0
+Lawyer                   0/47  p=0.0000  modus(n=8)=0
+Manager                  0/1   p=0.0000  modus(n=8)=0

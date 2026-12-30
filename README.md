@@ -15,8 +15,8 @@ Dataset: Sleep Health and Lifestyle (374 baris). Deadline makalah: 31 Desember 2
 
 - `data/` dataset CSV asli
 - `analisis/analisis_binomial.py` skrip analisis, keluaran di `analisis/hasil/`
-- `Excel_Binomial_Teori_Peluang.xlsx` sheet Data, Parameter, Skenario 1 sampai 4, Per Pekerjaan, dan PMF per Pekerjaan
-- `gambar/` logo, grafik PMF, dan grafik peluang per pekerjaan
+- `Excel_Binomial_Teori_Peluang.xlsx` sheet Data, Parameter, Skenario 1 sampai 4, Per Pekerjaan, PMF per Pekerjaan, Per Pekerjaan S2, dan PMF per Pekerjaan S2
+- `gambar/` logo, grafik PMF, dan grafik peluang per pekerjaan (Skenario 1 dan Skenario 2)
 - `bukti/` screenshot Excel dan terminal untuk lampiran
 
 ## Persiapan (Windows)

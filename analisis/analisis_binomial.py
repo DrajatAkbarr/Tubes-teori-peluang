@@ -162,6 +162,32 @@ def per_pekerjaan(rows, n=10):
     return baris
 
 
+def per_pekerjaan_s2(rows, n=8):
+    total = {}
+    stres = {}
+    for r in rows:
+        job = r["Occupation"].strip()
+        total[job] = total.get(job, 0) + 1
+        if float(r["Stress Level"]) >= 7:
+            stres[job] = stres.get(job, 0) + 1
+    N = len(rows)
+    K = sum(stres.values())
+    assert sum(total.values()) == N
+    urut = sorted(total, key=lambda j: (-stres.get(j, 0) / total[j], j))
+    baris = [f"== Per pekerjaan S2 | Stres tinggi (Stress Level >= 7) | keseluruhan {K}/{N} = {K / N:.4f}"]
+    with open(OUT / "per_pekerjaan_s2.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["Pekerjaan", "Jumlah", "Stres tinggi", "p", f"Modus Bin(n={n}, p)"])
+        for j in urut:
+            p = stres.get(j, 0) / total[j]
+            pmf = [pmf_binomial(k, n, p) for k in range(n + 1)]
+            modus = max(range(n + 1), key=lambda k: pmf[k])
+            w.writerow([j, total[j], stres.get(j, 0), f"{p:.6f}", modus])
+            baris.append(f"{j:<22}{stres.get(j, 0):>4}/{total[j]:<4}p={p:.4f}  modus(n={n})={modus}")
+    baris.append("")
+    return baris
+
+
 def main():
     rows = muat_data()
     baris = []
@@ -186,6 +212,7 @@ def main():
         baris.append(f"Selisih maks binomial vs simulasi 200000x = {selisih_sim:.6f}")
         baris.append("")
     baris.extend(per_pekerjaan(rows))
+    baris.extend(per_pekerjaan_s2(rows))
     teks = "\n".join(baris)
     (OUT / "ringkasan.txt").write_text(teks, encoding="utf-8")
     sys.stdout.write(teks + "\n")

@@ -1,0 +1,12 @@
+Pekerjaan,Jumlah,Stres tinggi,p,"Modus Bin(n=8, p)"
+Sales Representative,2,2,1.000000,8
+Salesperson,32,32,1.000000,8
+Scientist,4,2,0.500000,4
+Nurse,73,36,0.493151,4
+Doctor,71,33,0.464789,4
+Software Engineer,4,1,0.250000,2
+Accountant,37,6,0.162162,1
+Teacher,40,5,0.125000,1
+Engineer,63,3,0.047619,0
+Lawyer,47,0,0.000000,0
+Manager,1,0,0.000000,0
